@@ -1027,7 +1027,8 @@ export function renderer(canvas) {
     oy,
     current,
     story,
-    storyTime = 0;
+    storyTime = 0,
+    globeTime = 0;
   function resize() {
     w = canvas.clientWidth;
     h = canvas.clientHeight;
@@ -1051,11 +1052,16 @@ export function renderer(canvas) {
   canvas.onpointerleave = () => {
     mouse = vertical = 0;
   };
-  function draw(dt, still) {
-    age += dt;
+  function draw(dt, still, rate = 1) {
+    // Speed up the narrative while idle rotation stays on real time.
+    const step = dt * rate;
+    age += step;
     if (story) {
-      if (!still && age >= 1450) storyTime += dt / 1000;
-      to = story.update(storyTime, still).points;
+      if (!still && age >= 1450) {
+        storyTime += Math.min(step, age - 1450) / 1000;
+        if (storyTime > 6.15) globeTime += dt / 1000;
+      }
+      to = story.update(storyTime, still, phase).points;
     }
     if (!still) phase += dt / 1000;
     const light = document.documentElement.dataset.theme === "light";
@@ -1083,9 +1089,7 @@ export function renderer(canvas) {
       pitch += (0.91 - pitch) * Math.min(1, story.spread * 2);
     const globe = story?.globe ?? 0;
     if (globe) {
-      const turn = still
-        ? -0.1
-        : -0.1 + (storyTime - 6.15) * 0.27 + angle * 0.55;
+      const turn = still ? -0.1 : -0.1 + globeTime * 0.27 + angle * 0.55;
       yaw += (turn - yaw) * globe;
       pitch += (0.14 + (still ? 0 : tilt * 0.25) - pitch) * globe;
     }
@@ -1443,6 +1447,7 @@ export function renderer(canvas) {
       to = model(scene);
       story = scaleStory(scene, to);
       storyTime = 0;
+      globeTime = 0;
       if (story) to = story.update(0, false).points;
       age = from ? 0 : 1500;
       from ??= to;

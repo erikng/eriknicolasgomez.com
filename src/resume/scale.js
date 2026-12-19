@@ -123,7 +123,7 @@ export function scaleStory(scene, base) {
   const points = new Float32Array(base.length);
   const earth = scene === "aisle" ? globeModel(base.length) : null;
   const result = { points, label: "", spread: 0, globe: 0, update };
-  function update(seconds, still) {
+  function update(seconds, still, phase = seconds) {
     // Hold the opening long enough for the incoming morph to settle.
     const progress = still ? 1 : smooth((seconds - 1.25) / (earth ? 3.2 : 4.9));
     if (earth) {
@@ -151,7 +151,7 @@ export function scaleStory(scene, base) {
       const dx = x * Math.cos(twist) - y * Math.sin(twist);
       const dy = y * Math.cos(twist) + x * Math.sin(twist);
       const lift = scene === "aisle" ? -45 * flight : 0;
-      const wave = still ? 0 : Math.sin(seconds * 2.2 - x * 0.026 - y * 0.02);
+      const wave = still ? 0 : Math.sin(phase * 2.2 - x * 0.026 - y * 0.02);
       const depth =
         scene === "district" ? wave * 12 : scene === "schools" ? wave * 6 : 0;
       for (let j = bounds[i]; j < bounds[i + 1]; j += 4) {

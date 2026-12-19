@@ -6,6 +6,7 @@ const film = $("#film"),
   chapter = [...document.querySelectorAll(".chapter")],
   stops = [...document.querySelectorAll(".stop")];
 const play = $("#play"),
+  speed = $("#speed"),
   timeline = $(".track"),
   motion = matchMedia("(prefers-reduced-motion: reduce)");
 const art = renderer(canvas);
@@ -48,16 +49,21 @@ function render(now) {
   // visibilitychange and setPlay reset last so hidden and paused time don't count.
   const delta = last ? now - last : 0;
   last = now;
+  const rate = playing ? Number(speed.value) : 1;
   if (playing) {
-    elapsed += delta;
+    elapsed += delta * rate;
     if (elapsed >= duration) {
       if (index === chapter.length - 1) {
         setPlay(false);
         elapsed = duration;
-      } else select(index + 1, false);
+      } else {
+        const remainder = elapsed - duration;
+        select(index + 1, false);
+        elapsed = Math.min(remainder, duration);
+      }
     }
   }
-  art.draw(delta, motion.matches);
+  art.draw(delta, motion.matches, rate);
   play.style.setProperty(
     "--chapter-progress",
     (elapsed / duration) * 360 + "deg",
@@ -128,7 +134,10 @@ function select(next, manual = true) {
         { opacity: 0, transform: "translateY(12px)" },
         { opacity: 1, transform: "none" },
       ],
-      { duration: 510, easing: "ease-out" },
+      {
+        duration: playing ? 510 / Number(speed.value) : 510,
+        easing: "ease-out",
+      },
     );
   art.set(chapter[index].dataset.scene);
   schedule();
@@ -236,7 +245,15 @@ play.onclick = () => {
   setPlay(!playing);
 };
 document.addEventListener("keydown", (e) => {
-  if (picker.open || film.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (
+    e.target === speed ||
+    picker.open ||
+    film.hidden ||
+    e.altKey ||
+    e.ctrlKey ||
+    e.metaKey
+  )
+    return;
   if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
     e.preventDefault();
     select(index + (e.key === "ArrowRight" ? 1 : -1));

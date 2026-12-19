@@ -51,6 +51,9 @@ const projectIcons=['nudge','install','gnes','macadminspython','','','hello','um
 <button id="prev" aria-label="Previous chapter"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button id="play" aria-label="Play journey"><svg viewBox="0 0 24 24"><path d="M6 3l14 9-14 9z"/></svg></button>
 <button id="next" aria-label="Next chapter"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<select id="speed" aria-label="Journey playback speed" title="Playback speed" autocomplete="off">
+{Array.from({length:10},(_,i)=><option value={i+1}>{i+1}×</option>)}
+</select>
 <output>01 / {chapters.length}</output>
 </div>
 <div class="track">

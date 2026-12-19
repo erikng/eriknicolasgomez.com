@@ -259,6 +259,35 @@ h1 {
   fill: currentColor;
   stroke: none;
 }
+#speed {
+  margin-left: 4px;
+  width: 64px;
+  height: 44px;
+  padding-inline: 7px 2px;
+  font:
+    600 16px Open,
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  color: var(--violet);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+}
+#speed:hover,
+#speed:focus-visible {
+  border-color: var(--gold);
+}
+@media (max-width: 360px) {
+  .keys {
+    gap: 1px;
+  }
+  .keys output {
+    margin-left: 6px;
+    font-size: 13px;
+  }
+}
 output {
   color: var(--soft);
   margin-left: 15px;
