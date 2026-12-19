@@ -327,7 +327,7 @@ brew();
 
 const vertex = `precision highp float;
 attribute vec4 from,to;attribute vec3 noise;
-uniform float strengthScale,device,t,mixVal,ratio,scale,mobile,cur,still;uniform vec2 mouse;
+uniform float lightMode,strengthScale,device,t,mixVal,ratio,scale,mobile,cur,still;uniform vec2 mouse;
 varying vec4 color;
 void main(){
 float q=smoothstep(noise.y*.22,.78+noise.y*.22,mixVal),s=sin(q*3.14159);
@@ -352,6 +352,12 @@ gl_Position=vec4((p.x+21.*device)*scale*f,-p.y*scale*ratio*f,0.,1.);
 vec3 a=mix(vec3(.25,.13,.78),vec3(.69,.58,1.),.5+.5*sin(p.x*.015+p.y*.012+t*.4));
 if(c>.05)a=mix(a,vec3(.94,.93,1.),min(c,1.));if(c>1.25)a=vec3(1.,.65,.13);if(c>2.9)a*=.48+2.3*pow(abs(sin(t*1.6+noise.y*41.)),8.);
 a=mix(a,vec3(1.,.77,.35),max(pulse,scan*.54));float strength=c<-.1?.18:c>.72?.88:.51;
+// Dark mode adds light. On a light surface, layer violet ink and amber highlights.
+if(lightMode>.5){
+  a=mix(vec3(.34,.13,.74),vec3(.10,.05,.25),clamp(c,0.,1.));
+  a=mix(a,vec3(.77,.34,.015),c>1.25?1.:max(pulse,scan*.62));
+  strength*=1.38;
+}
 color=vec4(a,strengthScale*(strength+scan*.25+pulse*.32)*(.65+noise.z*.42)*(1.-s*.52));
 gl_PointSize=(1.44+noise.x*.87+scan*.8+pulse*1.9+step(2.9,c)*1.75)*mobile*f;
 }`;
@@ -406,9 +412,10 @@ if (gl) {
   };
   bind();
   gl.enable(gl.BLEND);
-  gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+
   const loc = {};
   for (let name of [
+    "lightMode",
     "strengthScale",
     "device",
     "t",
@@ -422,9 +429,12 @@ if (gl) {
   ])
     loc[name] = gl.getUniformLocation(program, name);
   render = (q) => {
+    const light = document.documentElement.dataset.theme === "light";
+    gl.blendFunc(gl.SRC_ALPHA, light ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT);
     for (let [k, v] of Object.entries({
+      lightMode: +light,
       strengthScale: Math.min(1, Math.max(0.29, unit * 1.28 - 0.18)),
       device: (index === 0 ? 1 - q : 0) + (target === 0 ? q : 0),
       t: time,
@@ -443,6 +453,7 @@ if (gl) {
   const ctx = canvas.getContext("2d");
   bind = () => {};
   render = (q) => {
+    const light = document.documentElement.dataset.theme === "light";
     let r = canvas.width / width;
     ctx.setTransform(
       r * unit,
@@ -459,13 +470,26 @@ if (gl) {
         x = a[i] * (1 - q) + b[i] * q,
         y = a[i + 1] * (1 - q) + b[i + 1] * q,
         c = b[i + 3];
-      ctx.fillStyle = c > 1 ? "#ffc14c" : c > 0.5 ? "#e6e0ff" : "#8963e6aa";
+      ctx.fillStyle = light
+        ? c > 1
+          ? "#b45309"
+          : c > 0.5
+            ? "#25174c"
+            : "#6244bbaa"
+        : c > 1
+          ? "#ffc14c"
+          : c > 0.5
+            ? "#e6e0ff"
+            : "#8963e6aa";
       ctx.fillRect(x, y, 1.7, 1.7);
     }
   };
   paused = true;
   pause.hidden = true;
 }
+new MutationObserver(wake).observe(document.documentElement, {
+  attributeFilter: ["data-theme"],
+});
 let visible = true;
 new IntersectionObserver(([e]) => {
   visible = e.isIntersecting;

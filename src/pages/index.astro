@@ -1,11 +1,14 @@
 ---
+import ThemeSwitch from '../ThemeSwitch.astro';
+import themeScript from '../theme.js?raw';
 import '../site.css';
 ---
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Erik Nicolas Gomez</title>
 <meta name="description" content="Erik Nicolas Gomez on Mac administration, enterprise security, coffee and making things."/>
 <link rel="canonical" href={Astro.site}/>
-</head><body><header><a class=brand href="/">Erik Nicolas Gomez</a><nav><a href="https://blog.eriknicolasgomez.com/">One More Admin</a><a href="https://github.com/erikng">GitHub</a><a href="mailto:e@eriknicolasgomez.com">Email</a><button type="button" id="pause" aria-label="Pause motion"><svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="currentColor"><path d="M5 3h3.5v14H5zm6.5 0H15v14h-3.5z"/></svg></button></nav></header>
+<script is:inline set:html={themeScript}></script>
+</head><body><header><a class=brand href="/">Erik Nicolas Gomez</a><nav><a href="https://blog.eriknicolasgomez.com/">One More Admin</a><a href="https://github.com/erikng">GitHub</a><a href="mailto:e@eriknicolasgomez.com">Email</a><ThemeSwitch /><button type="button" id="pause" aria-label="Pause motion"><svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="currentColor"><path d="M5 3h3.5v14H5zm6.5 0H15v14h-3.5z"/></svg></button></nav></header>
 <main><noscript><p>Explore my work on <a href="https://github.com/macadmins/nudge">Nudge</a>, <a href="https://github.com/erikng/Blossom-Rain">Blossom Rain</a> and <a href="https://funfidgetfactory.com/">Fun Fidget Factory</a>.</p></noscript><div class=stage><canvas role=img></canvas>
 <div id=mac class=display aria-hidden="true">
 <div id=window></div><div id=dock></div>
@@ -18,4 +21,4 @@ import '../site.css';
 <article role=tabpanel tabindex=0 id=security aria-labelledby=b hidden><div><h1></h1><div class=choices aria-label="Security projects" role=group></div></div><div class=story></div></article>
 <article role=tabpanel tabindex=0 id=making aria-labelledby=c hidden><div><h1></h1><div class=choices aria-label="Making projects" role=group></div></div><div class=story></div></article>
 <dialog id=zoom><div><strong></strong><button aria-label="Close preview">×</button></div><div id=detail></div></dialog>
-</main><footer>Austin, Texas<nav><a href="https://www.linkedin.com/in/eriknicolasgomez">LinkedIn</a><a href="https://blog.eriknicolasgomez.com/">Writing</a></nav></footer><script src="../portfolio.js"></script></body></html>
+</main><footer>Austin, Texas<nav><a href="https://www.linkedin.com/in/eriknicolasgomez">LinkedIn</a><a rel="me" href="https://twitter.com/Contains_ENG">Twitter</a><a rel="me" href="https://www.facebook.com/WarmthToLookUponAtDawn">Facebook</a><a href="https://blog.eriknicolasgomez.com/">Writing</a></nav></footer><script src="../portfolio.js"></script></body></html>

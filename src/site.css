@@ -966,3 +966,92 @@ article {
   line-height: 1;
   margin: -8px;
 }
+
+footer nav {
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+@media (max-width: 800px) {
+  header #theme {
+    position: absolute;
+    right: 44px;
+    top: 26px;
+  }
+  header .brand {
+    padding-right: 80px;
+  }
+}
+@media (max-width: 375px) {
+  header .brand {
+    font-size: 20px;
+  }
+  header #theme,
+  #pause {
+    top: 23px;
+  }
+  footer a {
+    font-size: 14px;
+  }
+}
+:root {
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+[data-theme="light"] body {
+  background: #fcfbff;
+  color: #191527;
+}
+[data-theme="light"] :is(header a, footer a, #pause) {
+  color: #403459;
+}
+[data-theme="light"] .brand,
+[data-theme="light"] button[aria-selected="true"] {
+  color: #191527;
+}
+[data-theme="light"] article p {
+  color: #403850;
+}
+[data-theme="light"] .story a {
+  color: #583b99;
+}
+[data-theme="light"] :is(footer, .controls) {
+  border-color: #d5cde4;
+}
+[data-theme="light"] :is(footer, button[role="tab"], .choices button) {
+  color: #635779;
+}
+[data-theme="light"] .choices button[aria-pressed="true"] {
+  background: #e8e1fa;
+  color: #35234f;
+  border-color: #9985bf;
+}
+[data-theme="light"] .choices button:hover {
+  background: #eeeafa;
+  color: #493180;
+}
+[data-theme="light"]
+  :is(a:hover, #pause:hover, button[role="tab"]:hover, .story button),
+[data-theme="light"]
+  #devices
+  .choices
+  button:is(:hover, :focus-visible)::after {
+  color: #854b02;
+}
+[data-theme="light"] button[aria-selected="true"]:after {
+  background: #ab670b;
+}
+[data-theme="light"] :is(a, button):focus-visible {
+  outline-color: #8b5208;
+}
+[data-theme="light"] .stage {
+  background: radial-gradient(ellipse closest-side, #e8e1fc99, transparent);
+}
+[data-theme="light"] #mac #dock {
+  background: #72639233;
+  border-color: #665a8340;
+}
+[data-theme="light"] #mac #dock > * {
+  opacity: 0.94;
+}
