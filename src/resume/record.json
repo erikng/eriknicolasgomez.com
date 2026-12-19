@@ -1,0 +1,613 @@
+{
+  "roles": [
+    {
+      "org": "CoreWeave",
+      "title": "Staff Engineer",
+      "dates": "April 2025 to Present",
+      "points": [
+        {
+          "text": "CoreWeave’s only engineer assigned directly to both IT Engineering and Security. The director and executive leadership designed the role around my experience leading technical work across both organizations at Uber. Serve as the director’s sole individual-contributor direct report and lead work across Network Engineering, IT Operations, Data Center Operations, Client Endpoint Management, and IAM. Also oversee Slack and AI tooling. CoreWeave has more than doubled in size since I joined and now has nearly 5,000 employees and contractors."
+        },
+        {
+          "text": "On day one, took on physical security infrastructure for an entire data center supporting a frontier lab system, including badge access, cameras, and video storage. Delivered two systems in my first month, both still in production.",
+          "details": [
+            "**Endpoint management.** Reverse-engineered the configuration management protocol and built a Go server that reproduced the original server’s behavior and required mutual TLS (mTLS) for Linux, Windows, and macOS endpoints. Wrote a debugger and hot-patched the existing Ruby code to trace the protocol and prove compatibility. Ran the Go server on serverless container infrastructure and integrated transparent endpoint proxies that established mTLS using client certificates with keys protected by TPMs, Secure Enclaves, or OS keychains.",
+            "**Physical security log forwarding.** Built a store-and-forward agent for software that only supported plaintext UDP forwarding. The agent encrypted logs at rest and in transit."
+          ]
+        },
+        {
+          "text": "Recruited and trained Client Platform engineers to move endpoint management from manual console changes to infrastructure as code. Chose to stay an individual contributor and hired and trained a hands-on engineering manager from outside the company. Continue to review the manager’s code, guide staff engineers across teams, and take on Linux, Windows, and macOS changes that call for specialized platform knowledge."
+        },
+        {
+          "text": "Applied lessons from Uber’s secure access and browser rollouts to deploy enterprise browser controls and secure web access with TLS inspection. Implemented application execution controls and endpoint security intelligence, including device posture and telemetry."
+        },
+        {
+          "text": "Own Okta and Opal and oversee the IAM engineers’ work on just-in-time access, least privilege, SCIM provisioning, and OpenID Connect integrations. Lead three IAM contractors, contribute to hardware security key deployment, and co-manage Slack with the IAM team."
+        },
+        {
+          "text": "Lead two security contractors building infrastructure as code, custom pipelines, and integrations that bring telemetry from third-party SaaS and internal applications into the company SIEM. Run daily standups and oversee delivery and team health across all five IAM and security contractors."
+        },
+        {
+          "text": "Oversee IT Engineering cloud governance across three public cloud providers and CoreWeave’s internal cloud. Manage deployment pipeline environments, DNS, and related infrastructure tooling."
+        },
+        {
+          "text": "Respond to security and operational incidents involving public-facing infrastructure, servers, and endpoints. Work directly with Enterprise Security, the broader security organization, and IT teams, drawing on the production and client-fleet incident work at Uber."
+        },
+        {
+          "text": "Serve as one of three global administrators for CoreWeave’s AI platforms and participate in the internal AI governance and security team. Help set controls for what the company builds and who can access it, so teams can use AI services securely and reliably as adoption grows."
+        },
+        {
+          "text": "Build custom skills, agent harnesses, plugins, and Model Context Protocol (MCP) integrations for internal use. Built an IAM tool that lets employees ask natural-language questions about how access is governed, with a custom integration based on workload identity federation (WIF)."
+        }
+      ],
+      "promotion": {
+        "title": "Senior Staff Engineer",
+        "date": "December 16, 2026",
+        "previousDates": "April 2025 to December 2026"
+      }
+    },
+    {
+      "org": "Uber",
+      "title": "Senior Staff Security Engineer",
+      "dates": "October 2021 to April 2025",
+      "points": [
+        {
+          "text": "Led technical direction, architecture, and mentoring for 35 engineers across teams under the same director I now work for at CoreWeave. Worked across Client Platform Engineering, Network Security, Application Security, Software Engineering, and Enterprise Security, including system security and vulnerability management.",
+          "details": [
+            "Application Security - Focused on Cloud SaaS",
+            "Client Platform - Focused on end-user device management. Previously under IT Engineering",
+            "Network Security - Focused on end-user network level security and internal Server to Server communication",
+            "Software Engineering - Focused on helping all pillars of Enterprise Security implement tooling into Uber's custom tooling",
+            "System Security - Focused on end-user agent security and production security, such as Endpoint Detection and Response (CrowdStrike / SentinelOne) and tooling such as Filebeat, Auditbeat, Auditd and osquery.",
+            "Vulnerability Management - Focused on both End-User and Server software vulnerabilities and SLAs"
+          ]
+        },
+        {
+          "text": "Became the first internal transfer from IT Engineering to Security Engineering, where I led Nudge and broader enterprise security work."
+        },
+        {
+          "text": "Led the EDR rollout across 210,000+ production servers in AWS, GCP, and Uber data centers. Designed a Docker container to reduce SentinelOne resource use."
+        },
+        {
+          "text": "Led the rollout of YubiKey 5C Nano and 5C NFC keys across 100,000+ devices using WebAuthn."
+        },
+        {
+          "text": "Built and deployed Chef automation for CrowdStrike USB device controls and managed EDR policy exceptions for engineering."
+        },
+        {
+          "text": "Led the deployment of SASE (Zscaler) across macOS, Windows, and ChromeOS end-user devices, ensuring secure network access for the entire workforce."
+        },
+        {
+          "text": "Introduced and deployed Santa to reduce shadow IT risks and streamline software inventory management, ensuring compliance with organizational security standards."
+        },
+        {
+          "text": "Worked with senior monorepo engineers to tune EDR performance, diagnose bottlenecks, and reduce the impact on developer workflows."
+        },
+        {
+          "text": "Maintained and improved device attestation integrations with Okta, OneLogin, USSO, and Azure."
+        },
+        {
+          "text": "Participated in annual internal security exercises to test macOS credential protections and inform mitigations."
+        },
+        {
+          "text": "Served as interim manager for Enterprise Security Systems throughout 2023, overseeing the team and leading the hiring process for the India Software Engineering organization."
+        },
+        {
+          "text": "Supported analysis and mitigation for more than 30 security incidents from 2022 onward."
+        },
+        {
+          "text": "Designed and implemented a custom change management process for Engineering Security, ensuring secure deployment practices while minimizing the friction traditionally associated with change management."
+        },
+        {
+          "text": "Led deployment work on a Chromium-based enterprise browser for unmanaged devices, including outsourced operations. Implemented rule-based Chrome extension management and dynamic watermarks for content sharing."
+        },
+        {
+          "text": "Worked on security measures to defend against DPRK-style attacks, including identity verification spoofing."
+        },
+        {
+          "text": "Received 10 quarterly awards in Engineering Security, with two each in 2021, 2022, and 2023, three in 2024, and one in 2025."
+        }
+      ]
+    },
+    {
+      "org": "Uber",
+      "title": "Staff Software Engineer (Client Platform)",
+      "dates": "June 2018 to October 2021",
+      "points": [
+        {
+          "text": "Became the first Staff Software Engineer (L6) in IT Engineering, where L6+ roles had previously been held by managers."
+        },
+        {
+          "text": "Led 10 employees and contractors responsible for the client fleet. Served as principal engineer for about 30,000 Macs, co-architected the Windows environment for about 45,000 devices and virtual hosts, and helped design solutions for about 3,000 Ubuntu devices."
+        },
+        {
+          "text": "Led Python and Swift training sessions for the team, providing daily code reviews and weekly 1:1s with senior engineers to foster cross-training and development."
+        },
+        {
+          "text": "Mentored team members, ensuring clear growth pipelines through both management initiatives and team dynamics."
+        },
+        {
+          "text": "Created an EAP-TLS migration tool that streamlined the transition from locally installed Chef profiles to dynamically managed MDM profiles, minimizing migration downtime to under 10 seconds."
+        },
+        {
+          "text": "Standardized Uber’s 40+ macOS Operating System versions onto a unified platform (10.14.1) by creating and open-sourcing a macOS upgrade system, Nudge, which effectively addressed security vulnerabilities like ZombieLoad."
+        },
+        {
+          "text": "In 2021, led the rewrite of Nudge from a Python-Objective-C pseudo application to a properly signed and notarized application, built using Swift/SwiftUI 5.2."
+        },
+        {
+          "text": "Developed and open-sourced UMAD (Universal MDM Approval Dialog), a unified provisioning tool for DEP and non-DEP macOS devices, facilitating seamless MDM enrollment for all Uber macOS devices."
+        },
+        {
+          "text": "Standardized Uber’s 10+ Chef versions onto Chef 13, refactoring multiple cookbooks to ensure rapid deployment and compatibility with new versions, including Chef 14.12.9."
+        },
+        {
+          "text": "Deployed FleetDM (osquery) to all client devices, significantly enhancing visibility into device information and state."
+        },
+        {
+          "text": "Transitioned Munki configuration to a Git-LFS repository with CI/CD automation, enabling automatic uploads to Amazon CloudFront CDN for improved efficiency and scalability."
+        },
+        {
+          "text": "Re-architected the macOS provisioning process, moving it behind MDM to enhance security posture and streamline management."
+        },
+        {
+          "text": "Developed a Vagrant process integrated with InstallApplications, enabling easy updates to base virtual machines for Chef code testing."
+        },
+        {
+          "text": "Redesigned and implemented key architectural decisions from Pinterest, scaling them 10x to prove their effectiveness for medium to large enterprises."
+        }
+      ]
+    },
+    {
+      "org": "Pinterest",
+      "title": "IT Client Platform Engineer",
+      "dates": "May 2016 to May 2018",
+      "points": [
+        {
+          "text": "Deployed AirWatch MDM for a BYOD initiative, integrating EAP-TLS, On-Demand/Per-App VPN, and access to internal Pinterest applications."
+        },
+        {
+          "text": "Designed a dynamic DEP enrollment process for macOS (Chef) and iOS (AirWatch) devices, enabling quick provisioning and re-provisioning by helpdesk teams through specific account authentication."
+        },
+        {
+          "text": "Co-designed a custom DEP enrollment procedure in collaboration with AirWatch, utilizing the InstallApplication API for streamlined management."
+        },
+        {
+          "text": "Designed and open-sourced InstallApplications, a multi-MDM DEP bootstrap tool that facilitates more efficient device management."
+        },
+        {
+          "text": "Project owner and maintainer of Pinterest’s open-source IT-CPE Chef cookbooks, ensuring consistency and scalability across the platform."
+        },
+        {
+          "text": "Developed a Python-based stipend tool, leveraging the AirWatch API to automatically detect user device states for stipend payments, and built a tool to automate enterprise wipes for devices of employees no longer with the company."
+        },
+        {
+          "text": "Co-designed an API tool with the networking team to gate On-Demand VPN access, enforcing multi-factor authentication policies."
+        },
+        {
+          "text": "Designed and built API tools integrating Casper and Slack for automated policy notifications, enhancing real-time communication and responsiveness."
+        },
+        {
+          "text": "Developed internal Python tools for Pinterest Help Desk, enabling Tier 1 and 2 staff to easily interface with internal processes and streamline support workflows."
+        },
+        {
+          "text": "Standardized the entire company’s macOS environment, upgrading across versions 10.12.2, 10.12.4, 10.12.6, and 10.13.2, providing both updates and major upgrades through Munki conditional manifests and shards."
+        },
+        {
+          "text": "Created Docker images for internal microservices and utilized Knox API (Oomnitza) to securely obfuscate passwords."
+        },
+        {
+          "text": "Led the migration from Casper to open-source solutions and MDM, integrating tools like AirWatch, AutoPkg, Chef, Crypt2, Crypt Server, Imagr, Munki, Reposado, and Sal."
+        },
+        {
+          "text": "Developed dynamic, API-accessible Chef cookbooks, empowering Pinterest employees to modify and maintain their own macOS machine settings."
+        },
+        {
+          "text": "Initiated standardization of the Windows platform and security tooling around endpoints, enhancing system security and consistency."
+        },
+        {
+          "text": "Deployed osquery (Kolide) to all endpoints and designed custom queries for improved monitoring and security analysis."
+        },
+        {
+          "text": "Standardized the macOS platform to scale effectively across global operations, utilizing AWS for hosting Munki on CloudFront, Imagr on CloudFront, Crypt Server, and Sal."
+        },
+        {
+          "text": "Collaborated with the security team to implement a new internal PKI/Certificate Authority system, enhancing security measures in alignment with AirWatch API integration."
+        }
+      ]
+    },
+    {
+      "org": "Houston Independent School District",
+      "title": "Platform System Administrator",
+      "dates": "October 2014 to April 2016",
+      "points": [
+        {
+          "text": "Served as the sole macOS System Administrator, with backup responsibilities for SCCM System Administration."
+        },
+        {
+          "text": "Automated the Munki environment for 300+ school sites, streamlining imaging and provisioning processes for efficient deployment."
+        },
+        {
+          "text": "Created and open-sourced a tool to convert macOS Caching Service logs into daily server alerts, significantly enhancing visibility; this process managed an average of 1TB of data served daily to client devices."
+        },
+        {
+          "text": "Developed highly detailed Tier 1/2 documentation for district-wide technicians, enabling consistent troubleshooting and workflow management across the organization."
+        },
+        {
+          "text": "Built dynamic push notification scripts based on the logged-in user type (employee, student, technician, etc.) to enhance user automation and optimize experience across diverse groups."
+        },
+        {
+          "text": "Created Out-of-Box Experience (OOBE) scripts to configure users’ docks at initial login, dynamically reflecting Munki-provisioned software, with updates automatically applied for new users."
+        },
+        {
+          "text": "Ensured macOS El Capitan “SIP” compliance for all custom HISD packages and toolsets, achieving 100% compliance in imaging and upgrade paths."
+        },
+        {
+          "text": "Internally forked open-source macOS tools to automate processes within HISD's parameters, improving efficiency and reducing manual intervention."
+        },
+        {
+          "text": "Re-architected the entire macOS imaging workflow, transitioning from thick, non-updatable images to a more agile thin-provisioning model for faster updates and easier maintenance."
+        },
+        {
+          "text": "Recreated all previous HISD macOS technician assets, modernizing the workflow to streamline processes and improve usability."
+        },
+        {
+          "text": "Maintained zero modifications to the macOS Default User Template, utilizing custom bash/Python scripts and mobile configuration profiles for user-specific configurations."
+        },
+        {
+          "text": "Led the transition from DeployStudio to Imagr for imaging purposes, collaborating with multiple administrators in the community to ensure feature parity."
+        },
+        {
+          "text": "Initiated the development of VPP 2/MDM for 30,000+ iOS devices, laying the groundwork for large-scale mobile device management."
+        },
+        {
+          "text": "Automated Apple Configurator 2, securing the district’s certificate authentication process for device management."
+        },
+        {
+          "text": "Began developing Windows 10 imaging/provisioning processes, extending the district's device management capabilities."
+        }
+      ]
+    },
+    {
+      "org": "Galveston Independent School District",
+      "title": "All Systems Administrator",
+      "dates": "August 2014 to October 2014",
+      "points": [
+        {
+          "text": "Job created in collaboration with the Superintendent, Director of Human Resources, and Director of MIS."
+        },
+        {
+          "text": "Consolidated technician roles, shifting focus to system administration for the district."
+        },
+        {
+          "text": "Initiated re-architecture plans for the Yosemite consumer release, transitioning from MC X to mobile configuration profiles."
+        },
+        {
+          "text": "Started the implementation of DEP for iOS devices through AirWatch and VPP 2."
+        }
+      ]
+    },
+    {
+      "org": "Galveston Independent School District",
+      "title": "PC & Apple Support Specialist",
+      "dates": "March 2013 to August 2014",
+      "points": [
+        {
+          "text": "The first new job created at the MIS department in many years, marking the beginning of departmental changes."
+        },
+        {
+          "text": "Job duties reflected the work accomplished over the past few years."
+        },
+        {
+          "text": "Beta tested Munki 2, becoming the first district in the United States to use Munki 2 in a production environment."
+        },
+        {
+          "text": "Transitioned from Scott Collegiate Academy to focus on increased administrative tasks, with the school handed over to MIS support technicians."
+        },
+        {
+          "text": "Continued primary support for Austin Middle School and Central/Weis Middle School to accommodate infrastructure changes as Apple client machines increased."
+        },
+        {
+          "text": "Refined and enhanced Apple/PC deployment and imaging strategies, transitioning to Mavericks Server on XServes."
+        },
+        {
+          "text": "Released customer Mavericks in-place upgrades the day after the consumer release."
+        },
+        {
+          "text": "Shifted to thin imaging and provisioning strategies for more dynamic processes."
+        },
+        {
+          "text": "Reduced Tier 1/2 duties to focus on higher-level tasks, started cross-training to avoid a single point of failure, and began documenting macOS workflows."
+        },
+        {
+          "text": "Initiated efforts to turn Galveston ISD into an Apple Self Service facility."
+        },
+        {
+          "text": "Late 2013: Started AirWatch MDM implementation for approximately 1,800 iOS devices."
+        }
+      ]
+    },
+    {
+      "org": "Galveston Independent School District",
+      "title": "PC Support Manager, \"Apple System Administrator\"",
+      "dates": "July 2012 to March 2013",
+      "points": [
+        {
+          "text": "Interim title created to support departmental changes, with job duties remaining the same. The specific role would be created later to reflect the district’s evolving requirements."
+        },
+        {
+          "text": "Transitioned to Mountain Lion Server on XServes to manage MDM and profile management, continuing to use MC X Directory-based policies for granular controls beyond the limitations of .mobileconfig profiles."
+        },
+        {
+          "text": "Implemented and currently maintain MunkiWebAdmin on macOS for further refinement of GISD Mac Server technology. This tool allows the district to view real-time data on installed applications and updates."
+        },
+        {
+          "text": "March 2013: Transitioned to using strictly ASR (Apple Software Restore) images, significantly reducing the time between initial machine delivery and installation at campuses. Machines are customized with scripts, Munki, and Open Directory policies."
+        }
+      ]
+    },
+    {
+      "org": "Galveston Independent School District",
+      "title": "Apple & Windows MIS Technician",
+      "dates": "October 2010 to July 2012",
+      "points": [
+        {
+          "text": "Originally hired as a Windows Technician with a secondary Apple role. Through passion, capability, and foresight, helped shape the position by informing and changing expectations of a GISD MIS technician, becoming the only technician with a hybrid role that included server administration."
+        },
+        {
+          "text": "Implemented MDT Server with Thin, Thick, and Hybrid Windows images for the Summer 2012 deployment. Created highly customized internal MSIs for Task Sequence use and post-installation."
+        },
+        {
+          "text": "Implemented and currently maintain all of Galveston ISD’s Apple Servers, including DeployStudio/NetImage services, server/client policies, file sharing services, and management policies. Created comprehensive documentation to ensure minimal downtime in case of personnel changes."
+        },
+        {
+          "text": "Implemented and maintain Munki (Managed Software Update) for internal software package distribution throughout the district. Developed separate branches/policies for each school with highly granular task sequences based on machine type, user role, and department needs."
+        },
+        {
+          "text": "Created over 200 custom MC X policies for Apple Snow Leopard, Lion, and Mountain Lion client machines, covering areas such as File Sharing, OOBE (Out of Box Experience), and Software Restrictions. Each policy was categorized into three groups: Admins, Students, and Teachers."
+        },
+        {
+          "text": "Created Thick and Hybrid images with detailed documentation, outlining software inclusions, custom modifications, and pre-deployment procedures."
+        },
+        {
+          "text": "Served as the technician for three campuses: Austin Middle School, Ball High School, and Scott Collegiate Academy (Early College High School)."
+        },
+        {
+          "text": "Acted as the Apple Hardware Technician for Ball High School, Central Middle School, Morgan Elementary, Scott Collegiate Academy, and Early Childhood University."
+        },
+        {
+          "text": "Primary iPad Technician for Austin Middle School and Scott Collegiate Academy."
+        },
+        {
+          "text": "Created and maintained an internal repository of custom scripts for team use, with an HTML/CSS webpage updated weekly. This repository helped standardize technician tasks and improve performance across deployed Windows machines."
+        },
+        {
+          "text": "Developed custom macOS GeekTool scripts to mimic popular Windows administrative software “BGInfo” for Apple client machines."
+        },
+        {
+          "text": "Recreated Photoshop BGInfo wallpapers for campuses, creating multiple versions and resolutions for different display needs."
+        },
+        {
+          "text": "Created dozens of internal MSI packages for deployment via EMCO, Microsoft Group Policy, MDT, and PDQ Deploy."
+        }
+      ]
+    },
+    {
+      "org": "Host Gator",
+      "title": "UNIX Technician",
+      "dates": "July 2010 to October 2010",
+      "points": [
+        {
+          "text": "Identified and resolved multiple issues related to website-driven content, demonstrating strong problem-solving skills in managing web services."
+        },
+        {
+          "text": "Debugged MySQL/PHP databases for WordPress, Joomla, and other similar platforms, ensuring smooth functionality and addressing performance issues."
+        },
+        {
+          "text": "Leveraged previous customer service experience to maintain a quick and effective approach in solving customer issues, ensuring satisfaction and minimizing resolution time."
+        },
+        {
+          "text": "Used technical expertise to identify bugs in the internal CMS and promptly reported them to the Quality Assurance team for resolution."
+        },
+        {
+          "text": "Handled a wide range of customer service issues, consistently earning a personal customer service rating of 9.63 out of 10."
+        },
+        {
+          "text": "Transformed hostile customer interactions into positive experiences by attentively addressing their problems and resolving concerns in a timely and professional manner."
+        }
+      ]
+    },
+    {
+      "org": "Proficiency PC",
+      "title": "Owner",
+      "dates": "June 2010 to June 2012",
+      "points": [
+        {
+          "text": "Launched an on-site IT service business serving Pasadena, TX, and surrounding areas, providing comprehensive IT solutions for local clients."
+        },
+        {
+          "text": "Developed and executed an online marketing strategy, utilizing SEO tactics to increase visibility and drive future growth through Google and Bing search engines."
+        },
+        {
+          "text": "Designed, coded, and wrote the company website, including a custom contact and ticketing system to streamline customer interactions and service requests."
+        },
+        {
+          "text": "Created company branding elements such as logos, slogans, marketing materials, pricing structures, and technical guidelines to establish a consistent professional image."
+        },
+        {
+          "text": "Focused the business on IT consulting and website design/management, offering tailored solutions to small businesses and individuals."
+        },
+        {
+          "text": "Abandoned the project due to time constraints with a full-time role at Galveston ISD."
+        }
+      ]
+    },
+    {
+      "org": "Digital Crisis",
+      "title": "Apple & Windows Technician / Marketing",
+      "dates": "February 2009 to June 2010",
+      "points": [
+        {
+          "text": "Developed and executed Digital Crisis' marketing plan, including the design of all marketing and on-site materials."
+        },
+        {
+          "text": "Handled advertising, including developing concepts, coordinating with print shops, and managing delivery and distribution."
+        },
+        {
+          "text": "Performed both in-shop and on-site maintenance for personal computers and peripheral equipment, diagnosing issues and implementing effective solutions."
+        },
+        {
+          "text": "Integrated technical expertise, customer support skills, and self-driven learning to exceed technical, business, and customer expectations."
+        },
+        {
+          "text": "Installed multiple operating systems and applications on individual machines, providing essential technical training to customers for seamless user experience."
+        }
+      ]
+    },
+    {
+      "org": "Friendly Computers #178",
+      "title": "In-Shop Technician / Customer Care Representative",
+      "dates": "July 2007 to October 2008",
+      "points": [
+        {
+          "text": "Sold software by explaining security features to customers in need of enhanced network or personal computer protection."
+        },
+        {
+          "text": "Provided troubleshooting and support for desktops, laptops, networks, and peripherals."
+        },
+        {
+          "text": "Delivered customer training to ensure a positive experience and high return rate for future issues."
+        },
+        {
+          "text": "Managed the day-to-day calendar for all remote IT jobs, ensuring sufficient travel time was allocated for technicians to reach job locations."
+        },
+        {
+          "text": "Reviewed and responded to voicemails, ensuring compliance with sales targets and maintaining a high conversion rate."
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Nudge",
+      "url": "https://github.com/macadmins/nudge",
+      "extra": ""
+    },
+    {
+      "name": "InstallApplications",
+      "url": "https://github.com/macadmins/installapplications",
+      "extra": ""
+    },
+    {
+      "name": "GNES",
+      "url": "https://github.com/erikng/gnes",
+      "extra": ""
+    },
+    {
+      "name": "Mac Admins Python",
+      "url": "https://github.com/macadmins/python",
+      "extra": ""
+    },
+    {
+      "name": "Munki Builds",
+      "url": "https://github.com/macadmins/munki-builds",
+      "extra": ""
+    },
+    {
+      "name": "SOFA",
+      "url": "https://github.com/macadmins/sofa",
+      "extra": ""
+    },
+    {
+      "name": "hello",
+      "url": "https://github.com/erikng/hello",
+      "extra": ""
+    },
+    {
+      "name": "UMAD",
+      "url": "https://github.com/macadmins/umad",
+      "extra": ""
+    },
+    {
+      "name": "Custom DEP",
+      "url": "https://blog.eriknicolasgomez.com/?q=Custom+DEP"
+    },
+    {
+      "name": "Mac Admins Open Source Foundation",
+      "url": "https://macadmins.io/",
+      "extra": "",
+      "dates": "October 2022 to Present"
+    },
+    {
+      "name": "Empirical Water",
+      "url": "https://github.com/erikng/empirical-water",
+      "extra": "",
+      "dates": "August 2024 to Present"
+    },
+    {
+      "name": "Lotus Water Drops (Blossom Rain)",
+      "url": "https://github.com/erikng/Blossom-Rain",
+      "extra": "",
+      "dates": "November 2023 to Present"
+    }
+  ],
+  "publications": [
+    {
+      "name": "Apple in the Enterprise: A 2024 report card",
+      "url": "https://sixcolors.com/post/2024/04/apple-in-the-enterprise-a-2024-report-card/",
+      "extra": "SixColors · March 2024"
+    },
+    {
+      "name": "Apple in the Enterprise: A 2023 report card",
+      "url": "https://sixcolors.com/post/2023/03/apple-in-the-enterprise-a-2023-report-card/",
+      "extra": "SixColors · March 2023"
+    },
+    {
+      "name": "Apple in the Enterprise: A 2022 report card",
+      "url": "https://sixcolors.com/post/2022/03/apple-in-the-enterprise-a-2022-report-card/",
+      "extra": "SixColors · March 2022"
+    },
+    {
+      "name": "Episode 215: Nudging Erik Gomez",
+      "url": "https://podcast.macadmins.org/2021/05/10/episode-215-nudging-erik-gomez/",
+      "extra": "MacAdmins Podcast · May 2021"
+    },
+    {
+      "name": "Nudge Swift",
+      "url": "https://blog.eriknicolasgomez.com/media/pdf/nudge_swift_texas_macadmins_03_2021.pdf",
+      "extra": "Texas MacAdmins · March 2021"
+    },
+    {
+      "name": "Scaling Mobile Device Management for macOS with Chef at Uber",
+      "url": "https://www.uber.com/blog/scaling-mobile-device-management-at-uber/",
+      "extra": "Uber Engineering Blog · April 2019"
+    },
+    {
+      "name": "Pinterest MacAdmins San Francisco Event",
+      "url": "https://blog.eriknicolasgomez.com/media/pdf/macbrained_april.pdf",
+      "extra": "MacBrained · April 2017"
+    },
+    {
+      "name": "Episode 28: Canadian Conferences, DEP + InstallApplication = Great MDM Options",
+      "url": "https://podcast.macadmins.org/2017/03/20/episode-28-canadian-conferences-dep-installapplication-great-mdm-options/",
+      "extra": "MacAdmins Podcast · March 2017"
+    }
+  ],
+  "skills": [
+    "**Security and identity** — EDR, incident response, security hardening, data loss prevention, zero trust, SASE, WebAuthn, YubiKey, Okta, Opal, OneLogin, Azure AD, SCIM, OpenID Connect, SIEM, osquery, Santa, AI governance",
+    "**Client platform and infrastructure** — macOS deployment and provisioning, Windows imaging and management, Linux endpoint management, MDM, Chef, infrastructure as code, CI/CD, AWS, GCP, Azure, CDNs, Cloudflare DNS, Docker, VMware",
+    "**Software engineering** — Go, Swift, SwiftUI, Python, Ruby, JavaScript, GitHub, Phabricator",
+    "**Agentic AI** — Custom skills, agent harnesses, plugins, and MCP integrations for internal use. Use coding agents at work and on personal projects.",
+    "**Engineering leadership** — Hiring, mentoring, cross-training, code review, 1:1s, change management, project scheduling, resource allocation, Agile/Scrum, vendor relationships and contracts, productivity tools including Slack"
+  ],
+  "education": [
+    {
+      "name": "San Jacinto Central",
+      "summary": "Music Theory / Psychology · 2004 to 2007 · 3.9 GPA. Dean’s List for two semesters. Member of Phi Theta Kappa."
+    },
+    {
+      "name": "Sam Rayburn High School",
+      "summary": "2000 to 2004"
+    }
+  ]
+}

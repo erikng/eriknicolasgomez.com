@@ -5,3 +5,5 @@ dist/
 .astro/
 
 /design/icons/local-references/
+
+/design/local-preview/

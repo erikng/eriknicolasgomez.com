@@ -544,21 +544,21 @@ const projects = [
     "InstallApplications",
     "install",
     "https://github.com/macadmins/installapplications",
-    "I built InstallApplications so I could change what a Mac installs at enrollment without rebuilding the package that gets it started.",
+    "I wrote InstallApplications at Pinterest. When we needed to add an app to Mac setup, we could change the list on the server and leave the installer alone.",
     "Enrollment · Installing packages",
   ],
   [
     "UMAD",
     "U",
     "https://github.com/macadmins/umad",
-    "What happens to the Macs people already have? I used UMAD at Uber to help people enroll those machines in device management.",
+    "At Uber we had to enroll Macs that people were already using. I wrote UMAD to walk them through it. You can probably guess how it got its name.",
     "Device management · Enrollment approved",
   ],
   [
     "hello",
     "hello",
     "https://github.com/erikng/hello",
-    "I wanted someone opening a new Mac to see what was happening during setup. That idea became hello, a SwiftUI onboarding prototype.",
+    "Is setup stuck, or is Xcode still installing? I built hello, a SwiftUI prototype, so you can see what your new Mac is doing.",
   ],
   [
     "Nudge",
@@ -570,14 +570,14 @@ const projects = [
     "gnes",
     "G",
     "https://blog.eriknicolasgomez.com/2022/03/16/Introducing-gnes-Reverse-engineering-the-NetworkExtension-API/",
-    "A Mac can load a network extension without enabling it. I wrote gnes to find out which extensions were actually on.",
+    "A Mac can load a network extension and still leave it disabled. I wrote gnes because I needed to know if the network filter was actually on.",
     "Network extension status · Enabled",
   ],
   [
     "Mac Admins Python",
     "Py",
     "https://github.com/macadmins/python",
-    "My work on Mac Admins Python helped keep Python available for the scripts that manage fleets of Macs.",
+    "Apple removed /usr/bin/python in macOS 12.3. I worked on Mac Admins Python so admins could count on having a signed copy of Python 3 in a known location.",
     "Managed Python · Interpreter installed",
   ],
 ];
@@ -704,7 +704,7 @@ function nudgeSheet(action) {
     body =
       "<b>Software Update</b><p>macOS " +
       d.required +
-      " is available for this demo Mac.</p><p>This preview can’t update your device.</p>";
+      " is available for this demo Mac.</p><p>Your own Mac won’t restart. This is just a demo.</p>";
   }
   const sheet = document.createElement("div");
   sheet.className = "ndSheet";
@@ -873,20 +873,20 @@ function choose(tab, i) {
   } else if (tab === 1) {
     heading.textContent = i
       ? "Who gets access?"
-      : "From laptops to data centers.";
+      : "Who’s looking after the servers?";
     story.innerHTML = i
-      ? '<p>At Uber I helped roll out hardware security keys across the company. At CoreWeave I work on identity and access, including how people get temporary access to the systems they need.</p><p>The same question comes up on a Mac. Is the security software actually running? That’s what led me to <a href="https://blog.eriknicolasgomez.com/2022/03/16/Introducing-gnes-Reverse-engineering-the-NetworkExtension-API/">gnes</a>.</p>'
-      : "<p>At Uber I led the rollout of endpoint detection and response across more than 210,000 production servers in the cloud and in data centers.</p><p>At CoreWeave that work extends to the building itself. I’ve worked on physical security for a data center and built software to bring its security events into our monitoring systems.</p>";
+      ? '<p>At Uber I led the rollout of hardware security keys across more than 100,000 devices. At CoreWeave I work on giving people access when they need it and taking it away when they’re done.</p><p>On the Mac side, I wanted to know whether a security tool’s network filter was actually on. That’s why I wrote <a href="https://blog.eriknicolasgomez.com/2022/03/16/Introducing-gnes-Reverse-engineering-the-NetworkExtension-API/">gnes</a>.</p>'
+      : "<p>At Uber I led the rollout of endpoint detection and response on more than 210,000 production servers, both in the cloud and in our data centers.</p><p>At CoreWeave I started with the computers behind a data center’s badge readers and cameras. One system could only send logs in plain text. I wrote an agent to encrypt them on disk and on the way to our monitoring systems.</p>";
   } else {
     heading.textContent = [
       "What’s in the water?",
-      "Same beans, different water.",
-      "One switch. No keyboard.",
+      "How much concentrate do I need?",
+      "I just wanted the click.",
     ][i];
     story.innerHTML = [
-      '<p>When I’m dialing in a coffee, the water is part of the recipe. I built <a href="https://github.com/erikng/Blossom-Rain">Blossom Rain</a> to turn a recipe and a batch size into a count of Lotus Water mineral drops.</p><p>On the iPad is Blossom Rain. The iPhone shows my <a href="https://github.com/erikng/empirical-water">empirical water</a> app for coffee and tea.</p>',
-      '<p>I took what I learned building Blossom Rain and made the <a href="https://github.com/erikng/empirical-water">empirical water app</a>. It calculates concentrate amounts for brewing coffee and tea.</p><p>Pick a water profile, choose a brew, then tell it how much water you’re making.</p>',
-      '<p>I built <a href="https://funfidgetfactory.com/">Fun Fidget Factory</a> to put mechanical keyboard switches inside 3D prints. The satisfying part is the click. The hard part is cutting a pocket that fits without punching through the other side.</p>',
+      '<p>I don’t want to redo the math for every mineral just because I’m making half a batch of coffee water. I built <a href="https://github.com/erikng/Blossom-Rain">Blossom Rain</a> to tell me how many drops of each Lotus Water mineral to add.</p><p>That’s Blossom Rain on the iPad. On the iPhone is my <a href="https://github.com/erikng/empirical-water">empirical water</a> app for coffee and tea.</p>',
+      '<p>After Blossom Rain, I built the official <a href="https://github.com/erikng/empirical-water">empirical water app</a>. Pick a water profile and what you’re brewing, then tell it how much water you need.</p><p>It works out how much concentrate to add for your coffee or tea.</p>',
+      '<p>I built <a href="https://funfidgetfactory.com/">Fun Fidget Factory</a> to put mechanical keyboard switches inside 3D prints. The trick is getting the switch to sit deep enough to click without poking through the other side of the model.</p>',
     ][i];
     if (i < 2) {
       pad.innerHTML = recipe(0);

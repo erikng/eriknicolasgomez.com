@@ -1,0 +1,93 @@
+---
+import ThemeSwitch from '../ThemeSwitch.astro';
+import themeScript from '../theme.js?raw';
+import '../resume/resume.css';
+import {chapters,highlights,descriptions} from '../resume/chapters.js';
+import {roles,projects,publications,skills,education} from '../resume/record.json';
+const eras = chapters.filter(c=>!c.part);
+const projectIcons=['nudge','install','gnes','macadminspython','','','hello','umad','','','water','bloom'];
+---
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Résumé · Erik Nicolas Gomez</title>
+<meta name="description" content="Erik Nicolas Gomez’s career in IT engineering, open source and security, from repairing PCs in Texas to securing data centers."/>
+<script is:inline set:html={themeScript}></script>
+</head>
+<body>
+<header><a class="brand" href="/">Erik Nicolas Gomez</a><nav><a href="https://blog.eriknicolasgomez.com/">Blog</a><ThemeSwitch /></nav></header>
+<main>
+<div class="bar">
+<nav id="views" aria-label="Résumé view" hidden>
+<button id="showFilm" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 17Q8 2 13 12T22 6"/><circle cx="3" cy="17" r="2"/><circle cx="21" cy="6" r="2"/></svg>Journey</button>
+<button id="showList" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h4"/></svg>Résumé</button>
+</nav>
+<button id="browse" hidden aria-label="Browse chapters" title="Browse chapters" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg></button>
+<button id="print" aria-label="Print résumé" title="Print résumé" hidden><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6z"/></svg></button>
+</div>
+<dialog id="chapters" aria-labelledby="pickerTitle">
+<div class="bar"><strong id="pickerTitle">Chapters</strong><button aria-label="Close chapters" id="dismiss"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+{chapters.map(({part,group,year,title})=><>
+{!part&&<h3>{group}</h3>}
+<button class="jump"><time>{year}</time>{title}</button></>)}
+</dialog>
+<section id="film" aria-label="Career journey" hidden>
+<div class="scene">
+<div id="copy" aria-live="off">
+{chapters.map(({id,place,year,title,story,scene,slug,source,era,part,total},i)=>
+<div class="chapter" data-id={id} data-slug={slug} data-era={era} data-position={era+part/total} data-scene={scene} hidden={i!==0}>
+<div class="place"><time>{year}</time> {place}</div>
+<h1>{title}</h1><p>{story}</p>
+<div class="links"><a href={'#'+id}>{id==='skills'?'Skills':'View in résumé'} <span aria-hidden="true">↘</span></a>
+{source!==undefined&&<a href={typeof source==='number'?projects[source].url:source}>
+{typeof source==='number'&&projectIcons[source]&&<img alt="" width="24" height="24" src={'/'+projectIcons[source]+'.png'}/>}
+{slug==='cacher'||slug==='custom-dep'?'Read the post':slug==='making'?'Visit site':'GitHub'} ↗</a>}</div>
+</div>)}
+</div>
+<canvas aria-hidden="true"></canvas>
+</div>
+<div class="transport">
+<div class="keys">
+<button id="prev" aria-label="Previous chapter"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button id="play" aria-label="Play journey"><svg viewBox="0 0 24 24"><path d="M6 3l14 9-14 9z"/></svg></button>
+<button id="next" aria-label="Next chapter"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<output>01 / {chapters.length}</output>
+</div>
+<div class="track">
+<div class="rail"><i></i></div>
+{eras.map(({label,group},i)=><button class="stop" aria-label={label+' · '+group} title={group} style={'--n:'+i}><span>{label}</span></button>)}
+</div>
+</div>
+</section>
+<section id="sheet" aria-label="Résumé">
+<div class="intro"><h1>Erik Nicolas Gomez</h1>
+<p>{roles[0].promotion.title} · Enterprise Security and IT Engineering</p>
+<div>Austin, Texas · <a href="mailto:e@eriknicolasgomez.com">Email</a> · <a href="https://github.com/erikng">GitHub</a> · <a href="https://www.linkedin.com/in/eriknicolasgomez/">LinkedIn</a></div></div>
+<nav class="index" aria-label="Résumé sections">{['Experience','Projects','Volunteering','Publications','Skills','Education'].map(t=><a href={'#'+t.toLowerCase()}>{t}</a>)}</nav>
+<div class="sectionTitle"><h2 id="experience">Experience</h2><button id="expand" hidden>Expand all</button></div>
+{roles.map(({org,title,dates,points,promotion},i)=>
+<article class="role" id={'role-'+i}>
+<time>{dates}</time>
+<div><h3>{org}</h3>{promotion ? <div class="titles"><strong>{promotion.title}</strong><time>Promoted {promotion.date}</time><br/><strong>{title}</strong><time>{promotion.previousDates}</time></div> : <strong>{title}</strong>}<p>{highlights[i]}</p>
+<details><summary>Work and impact</summary>
+<ul>{points.map(point=><li>{point.text}
+{point.details && <ul>{point.details.map(detail=><li>{detail.split('**').map((part,j)=>j%2?<b>{part}</b>:part)}</li>)}</ul>}</li>)}</ul>
+</details></div>
+</article>)}
+{projects.map(({name,dates,url},i)=><>
+{i===0&&<h2 id="projects">Open source</h2>}
+{i===9&&<h2 id="volunteering">Volunteering</h2>}
+<article class="project" id={i===9?'community':i===10?'coffee':'project-'+i}>
+{projectIcons[i]?<img src={'/'+projectIcons[i]+'.png'} alt="" width="40" height="40"/>:<span aria-hidden="true">↗</span>}
+<div><h3><a href={url}>{name}</a></h3>{dates&&<time>{dates}</time>}<p>{descriptions[i]}</p></div></article>
+</>)}
+<h2 id="publications">Publications, interviews and talks</h2>
+{publications.map(({name,url,extra})=><p><a href={url}>{name}</a><br/><time>{extra}</time></p>)}
+<h2 id="skills">Skills</h2>
+{skills.map(line=><p><b>{line.split('**')[1]}</b><br/>{line.split(' — ')[1]}</p>)}
+<h2 id="education">Education</h2>
+{education.map(({name,summary})=><p><b>{name}</b><br/>{summary}</p>)}
+</section>
+</main>
+<script src="../resume/player.js"></script>
+</body></html>

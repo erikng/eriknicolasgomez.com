@@ -1120,3 +1120,36 @@ footer .social {
 [data-theme="light"] .recipe div {
   border-color: #17547a38;
 }
+
+@media (max-width: 520px) {
+  header {
+    width: 93%;
+    gap: 4px;
+  }
+  header nav {
+    gap: 18px;
+  }
+  header nav a {
+    padding: 0;
+    font-size: 14px;
+  }
+  header .brand {
+    font-size: clamp(16px, 4.55vw, 22px);
+    line-height: 1.2;
+  }
+  header #theme {
+    margin-inline: -6px;
+  }
+  header #pause {
+    margin-left: -9px;
+    margin-right: -6px;
+  }
+}
+@media (max-width: 385px) {
+  header .brand {
+    max-width: 99px;
+  }
+  header nav {
+    gap: 15px;
+  }
+}

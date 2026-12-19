@@ -18,9 +18,9 @@ function hello(step) {
   if (!step)
     return `${logo}<h2>Welcome to<br><span>hello</span></h2>
  <div class="welcomeList">${[
-   ["Configurations", "We’ll tailor your settings for your first day."],
-   ["Applications", "We’ll install the tools you need to get started."],
-   ["Secure", "We’ll apply security policies to keep your Mac up to date."],
+   ["Configurations", "We’ll set up this Mac for your first day."],
+   ["Applications", "You’ll see each app as it installs."],
+   ["Secure", "We’ll set up security updates."],
  ]
    .map(
      ([title, copy], i) =>
@@ -29,10 +29,10 @@ function hello(step) {
    .join("")}</div>${action("Continue")}`;
   if (step <= 5)
     return `${logo}<h2>Setting up your Mac…</h2>
- <p>Your Mac is being automatically configured by your organization. Please don’t restart or shut down during setup.</p>
+ <p>We’re installing your apps. Please leave your Mac on until we’re done.</p>
  ${apps.map(([file, name], i) => `<div class="installRow"><img alt="" src="/hello/${file}.png"><b>${name}</b>${i + 1 < step ? '<span class="done">✓ Installed</span>' : i + 1 === step ? '<span class="busy">Installing</span>' : "<span>Pending</span>"}</div>`).join("")}
- <div class="demoFoot">${step === 5 ? "✓ Provisioning is complete" + action("Continue") : apps[step - 1][1] + " is installing…"}</div>`;
-  return `${logo}<h2>Setup complete</h2><p>Your Mac has been successfully configured.</p><div class="resources">${["Self Service", "Mac Basics", "Wiki"].map((t, i) => `<div><img src="/hello/exitScreenItem${i + 1}.png" alt=""><b>${t}</b>${["Install apps and tools", "Get to know your Mac", "Find onboarding resources"][i]}</div>`).join("")}</div>${action("Quit")}`;
+ <div class="demoFoot">${step === 5 ? "✓ All apps installed" + action("Continue") : apps[step - 1][1] + " is installing…"}</div>`;
+  return `${logo}<h2>Setup complete</h2><p>Your Mac is ready to use.</p><div class="resources">${["Self Service", "Mac Basics", "Wiki"].map((t, i) => `<div><img src="/hello/exitScreenItem${i + 1}.png" alt=""><b>${t}</b>${["Install apps and tools", "Get to know your Mac", "Read the setup guides"][i]}</div>`).join("")}</div>${action("Quit")}`;
 }
 function installer(step) {
   const stages = [
@@ -54,7 +54,7 @@ function installer(step) {
 function enrollment(step) {
   return `<div class="settingsTitle">Device Management</div><div class="profile"><svg viewBox="0 0 100 100"><rect x="18" y="18" width="64" height="64" rx="12"/><rect x="18" y="18" width="64" height="64" rx="12" transform="rotate(45 50 50)"/><path d="M33 49l13 14 22-29" fill="none" stroke="${step ? "#11825c" : "#777784"}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
  <h2>${step ? "This Mac is managed" : "Approve device management"}</h2>
- <p>${step ? "Your organization can now configure settings and install software on this Mac." : "Your organization requires enrollment to apply settings and keep this Mac up to date."}</p>
+ <p>${step ? "Your organization can now configure settings and install software on this Mac." : "Your organization needs your approval to manage this Mac and keep it up to date."}</p>
  <div class="profileRow">Management profile <b>${step ? "✓ Approved" : "Awaiting approval"}</b></div>${action(step ? "Replay" : "Approve in demo")}`;
 }
 function network(step) {
