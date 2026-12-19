@@ -166,14 +166,10 @@ button:focus-visible {
 @media (max-width: 800px) {
   header {
     padding-top: 19px;
-    align-items: start;
     gap: 6px;
-    flex-direction: column;
   }
   nav {
-    width: 100%;
-    justify-content: flex-start;
-    gap: 20px;
+    gap: 24px;
   }
   header a,
   footer a {
@@ -194,11 +190,7 @@ button:focus-visible {
   button[role="tab"] {
     font-size: 16px;
   }
-  #pause {
-    position: absolute;
-    right: 0;
-    top: 26px;
-  }
+
   article {
     display: block;
     margin-top: 27px;
@@ -639,7 +631,6 @@ article {
     system-ui,
     sans-serif;
   letter-spacing: normal;
-  color-scheme: dark;
   text-align: left;
 }
 #window .nudge {
@@ -967,30 +958,22 @@ article {
   margin: -8px;
 }
 
-footer nav {
-  flex-wrap: wrap;
-  row-gap: 10px;
+header nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-right: 6px;
 }
-@media (max-width: 800px) {
-  header #theme {
-    position: absolute;
-    right: 44px;
-    top: 26px;
-  }
+@media (max-width: 430px) {
   header .brand {
-    padding-right: 80px;
+    font-size: clamp(17px, 5.25vw, 22px);
   }
-}
-@media (max-width: 375px) {
-  header .brand {
-    font-size: 20px;
+  footer {
+    flex-direction: column;
+    gap: 4px;
   }
-  header #theme,
-  #pause {
-    top: 23px;
-  }
-  footer a {
-    font-size: 14px;
+  footer nav {
+    margin: 0;
   }
 }
 :root {
@@ -1054,4 +1037,86 @@ footer nav {
 }
 [data-theme="light"] #mac #dock > * {
   opacity: 0.94;
+}
+footer nav {
+  margin-right: 0;
+  gap: 0;
+}
+footer nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+footer .social {
+  width: 44px;
+}
+
+[data-theme="light"] #zoom {
+  color: #1d1927;
+  background: #faf9ff;
+  border-color: #c5bfd1;
+}
+[data-theme="light"] #zoom::backdrop {
+  background: #4a42596e;
+}
+[data-theme="light"] #zoom button[aria-label="Close preview"] {
+  color: #46385b;
+}
+[data-theme="light"] .nudge {
+  color: #1e1e20;
+  background: #f1f1f2;
+  box-shadow:
+    0 8px 26px #231b3933,
+    inset 0 0 0 1px #0002;
+}
+[data-theme="light"] .ndLeft::after {
+  background: #0002;
+}
+[data-theme="light"] :is(.ndRows, .ndRestart) {
+  border-color: #0002;
+}
+[data-theme="light"] :is(.ndRows > :nth-child(even), .ndFoot a) {
+  color: #535357;
+}
+[data-theme="light"] .ndCard {
+  background: #fff;
+}
+[data-theme="light"] :is(.ndNotes, .ndCopy span) {
+  color: #ba2727;
+}
+[data-theme="light"] .ndPrimary {
+  background: linear-gradient(#0876ee, #045ecc);
+  box-shadow: 0 1px 2px #0003;
+}
+[data-theme="light"] .nudge :is(.ndHelp, .ndLater),
+[data-theme="light"] #zoom .nudge :is(.ndHelp, .ndLater),
+[data-theme="light"] #zoom .ndSheet .ndBack {
+  color: #202023;
+}
+[data-theme="light"] .ndLater {
+  background: #fff;
+}
+[data-theme="light"] .ndLater:hover {
+  background: #e2e2e5;
+}
+[data-theme="light"] .ndLater:active {
+  background: #d6d6db;
+}
+[data-theme="light"] .ndSheet > div {
+  background: #fafafa;
+  border-color: #0002;
+}
+[data-theme="light"] .ndSheet p {
+  color: #36363a;
+}
+[data-theme="light"] .recipe {
+  background: linear-gradient(155deg, #fff, #dcf1ff);
+  color: #122c48;
+}
+[data-theme="light"] .recipe :is(i, small) {
+  color: #075e92;
+}
+[data-theme="light"] .recipe div {
+  border-color: #17547a38;
 }

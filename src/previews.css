@@ -190,8 +190,11 @@
   background: currentColor;
 }
 .demo-U {
-  background: linear-gradient(#f7f7fb, #e7e8ef);
-  color: #20202b;
+  background: linear-gradient(
+    light-dark(#f7f7fb, #35343a),
+    light-dark(#e7e8ef, #232228)
+  );
+  color: light-dark(#20202b, #f7f7fb);
 }
 .settingsTitle,
 .shellTitle {
@@ -214,15 +217,15 @@
   fill: white;
 }
 .demo-U p {
-  color: #595963;
+  color: light-dark(#595963, #cac8d2);
 }
 .profileRow {
-  background: #fff9;
+  background: light-dark(#fff9, #ffffff12);
   border-radius: 0.7em;
   margin-bottom: 1.3em;
 }
 .profileRow b {
-  color: #49658f;
+  color: light-dark(#49658f, #9bcaff);
   text-align: right;
 }
 .demo-G,
@@ -307,4 +310,74 @@
     gap: 0.6em;
     padding: 0.8em 0;
   }
+}
+
+[data-theme="light"] .demo {
+  color: #1d1c24;
+  border-color: #20183424;
+  box-shadow: 0 8px 24px #291e452b;
+}
+[data-theme="light"] .demo-hello {
+  background: #f4f0f5;
+}
+[data-theme="light"] .demo :is(h2 span, p, .welcomeList, .resources) {
+  color: #56515e;
+}
+[data-theme="light"] .demo-hello b {
+  color: #1d1b22;
+}
+[data-theme="light"] .demo button,
+[data-theme="light"] #zoom .demo button {
+  background: #0667d5;
+}
+[data-theme="light"] .installRow {
+  border-color: #19132620;
+}
+[data-theme="light"] .resources > div {
+  background: white;
+}
+[data-theme="light"] .demo-install {
+  background: radial-gradient(ellipse at top, #fff, #eeedf4 70%);
+}
+[data-theme="light"] .pipeline > div {
+  color: #676171;
+}
+[data-theme="light"] .pipeline .lit {
+  color: #12593e;
+}
+[data-theme="light"] .pipeline .lit b {
+  background: #127753;
+}
+[data-theme="light"] .demo-G {
+  background: linear-gradient(145deg, #e0f5f7, #fcfffe 65%);
+}
+[data-theme="light"] .demo-Py {
+  background: linear-gradient(145deg, #e8effc, #fdfbff 70%);
+}
+[data-theme="light"] .shellTitle {
+  background: #ffffffa1;
+}
+[data-theme="light"] .demo code span {
+  color: #505f76;
+}
+[data-theme="light"] .demo-Py code b,
+[data-theme="light"] .busy {
+  color: #0054ad;
+}
+[data-theme="light"] :is(.done, .signal + code b, .demo-G .demoFoot) {
+  color: #006445;
+}
+[data-theme="light"]
+  :is(.demo-Py em, .offline + code b, .demo-G:has(.offline) .demoFoot) {
+  color: #904808;
+}
+[data-theme="light"] .signal {
+  color: #008968;
+}
+[data-theme="light"] .signal i {
+  box-shadow: 0 0 1em #00b49445;
+}
+[data-theme="light"] .signal.offline i:last-child {
+  color: #c36408;
+  box-shadow: 0 0 1em #ea761b40;
 }

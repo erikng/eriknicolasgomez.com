@@ -430,7 +430,15 @@ if (gl) {
     loc[name] = gl.getUniformLocation(program, name);
   render = (q) => {
     const light = document.documentElement.dataset.theme === "light";
-    gl.blendFunc(gl.SRC_ALPHA, light ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE);
+    // Keep the alpha of fine ink strokes linear on a light background.
+    if (light)
+      gl.blendFuncSeparate(
+        gl.SRC_ALPHA,
+        gl.ONE_MINUS_SRC_ALPHA,
+        gl.ONE,
+        gl.ONE_MINUS_SRC_ALPHA,
+      );
+    else gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT);
     for (let [k, v] of Object.entries({
