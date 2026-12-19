@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="1024" height="1024" role="img" aria-label="MacAdminsPython">
+ <defs>
+ <linearGradient id="base" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#51c9ff"/><stop offset=".57" stop-color="#1967bc"/><stop offset="1" stop-color="#0b2158"/></linearGradient>
+ <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".8"/><stop offset=".57" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>
+ <linearGradient id="light" x2=".35" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d3e7ff"/></linearGradient>
+ <linearGradient id="sun" x2=".25" y2="1"><stop stop-color="#fff9af"/><stop offset=".48" stop-color="#ffd253"/><stop offset="1" stop-color="#ff9420"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#08122c" flood-opacity=".36"/></filter>
+ <path id="tile" d="M128 17C181 17 204 16 222 34S239 75 239 128 240 204 222 222 181 239 128 239 52 240 34 222 17 181 17 128 16 52 34 34 75 17 128 17Z"/>
+ </defs>
+ <use href="#tile" fill="url(#base)" filter="url(#shadow)"/>
+ <use href="#tile" fill="none" stroke="url(#rim)" stroke-width="2.6"/>
+ <g filter="url(#shadow)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M110 71h-5q-35 0-35 36v36q0 36 35 36h53q30 0 30-27t-30-27h-13" stroke="#0c357a" stroke-width="42" fill="none"/>
+<path d="M110 71h-5q-35 0-35 36v36q0 36 35 36h53q30 0 30-27t-30-27h-13" stroke="url(#light)" stroke-width="33" fill="none"/>
+<path d="M109 125h-4q-30 0-30 27" stroke="#0c357a" stroke-width="44" fill="none" transform="translate(-14 0)"/>
+<path d="M161 71h-19" stroke="#0c357a" stroke-width="44"/>
+<path d="M157 71q31 0 31 27t-31 27H91q-30 0-30 27t30 28" stroke="#0c357a" stroke-width="44" fill="none"/>
+<path d="M157 71q31 0 31 27t-31 27H91q-30 0-30 27t30 28" stroke="url(#sun)" stroke-width="33" fill="none"/>
+<path d="M72 173q9 6 33 6h44" stroke="url(#light)" stroke-width="33" fill="none"/>
+<rect x="76" y="48" width="50" height="43" rx="18" fill="#fff"/><circle cx="108" cy="66" r="5" fill="#10345d"/>
+<rect x="130" y="49" width="49" height="42" rx="18" fill="#fff6a7"/><circle cx="147" cy="66" r="5" fill="#523410"/></g></svg>

@@ -15,3 +15,5 @@ For the initial migration, set the GitHub Pages source to **GitHub Actions**
 and confirm the custom domain matches `public/CNAME`.
 Pull requests targeting main run the build. Pushes to main and manual workflow runs
 on main deploy the built site.
+
+See [icon history and approved artwork](design/icons/README.md) for the design rounds, references and export instructions.

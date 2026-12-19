@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="1024" height="1024" role="img" aria-label="UMAD">
+ <defs>
+ <linearGradient id="base" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#41ecce"/><stop offset=".57" stop-color="#028d88"/><stop offset="1" stop-color="#053950"/></linearGradient>
+ <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".8"/><stop offset=".57" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>
+ <linearGradient id="light" x2=".35" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d3e7ff"/></linearGradient>
+ <linearGradient id="sun" x2=".25" y2="1"><stop stop-color="#fff9af"/><stop offset=".48" stop-color="#ffd253"/><stop offset="1" stop-color="#ff9420"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#08122c" flood-opacity=".36"/></filter>
+ <path id="tile" d="M128 17C181 17 204 16 222 34S239 75 239 128 240 204 222 222 181 239 128 239 52 240 34 222 17 181 17 128 16 52 34 34 75 17 128 17Z"/>
+ </defs>
+ <use href="#tile" fill="url(#base)" filter="url(#shadow)"/>
+ <use href="#tile" fill="none" stroke="url(#rim)" stroke-width="2.6"/>
+ <g filter="url(#shadow)" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-9 120 123)">
+<rect x="49" y="69" width="149" height="116" rx="18" fill="#8bffef" stroke="#ccfff5" stroke-width="3"/>
+<path d="M51 101h145v17H51Z" fill="#176772"/></g>
+<rect x="50" y="78" width="158" height="116" rx="17" fill="url(#light)"/>
+<circle cx="96" cy="122" r="19" fill="#106178"/>
+<path d="M64 171q1-25 32-25t32 25Z" fill="#106178"/>
+<path d="M139 113h48m-48 19h28" stroke="#47889c" stroke-width="8"/>
+<circle cx="180" cy="175" r="38" fill="#073f50" stroke="#f1fffa" stroke-width="5"/>
+<path d="M161 176l13 13 25-29" stroke="#62ffcb" fill="none" stroke-width="10"/></g></svg>

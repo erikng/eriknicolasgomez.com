@@ -1,3 +1,4 @@
+import { preview, bindPreviews } from "./previews.js";
 const canvas = document.querySelector("canvas"),
   gl = canvas.getContext("webgl", {
     alpha: true,
@@ -549,6 +550,9 @@ const projects = [
   ],
 ];
 const icons = {
+  U: "/umad.png",
+  G: "/gnes.png",
+  Py: "/macadminspython.png",
   hello: "/hello.png",
   install: "/install.png",
   nudge: "/nudge.png",
@@ -726,60 +730,11 @@ document.addEventListener("visibilitychange", () => {
 window.addEventListener("pageshow", scheduleDates);
 scheduleDates();
 function app(i) {
-  const [name, key] = projects[i];
+  const [, key] = projects[i];
   if (key === "nudge") return nudgeDemo();
-  const rows = {
-    install: [
-      "Installing applications",
-      "Download packages",
-      "Verify signatures",
-      "Install software",
-    ],
-    U: [
-      "Enrolling your Mac",
-      "Management profile",
-      "User approval",
-      "Enrollment complete",
-    ],
-    hello: [
-      "Setting up your Mac",
-      "Command Line Tools",
-      "Visual Studio Code",
-      "GitHub Desktop",
-    ],
-    G: [
-      "Network extension status",
-      "Extension loaded",
-      "Filter enabled",
-      "Status verified",
-    ],
-    Py: [
-      "Mac Admins Python",
-      "Install framework",
-      "Verify signature",
-      "Interpreter ready",
-    ],
-  }[key];
-  return (
-    '<div class="mock setup"><div class="titlebar"><i></i><b>' +
-    name +
-    '</b><span>Demo</span></div><div class="steps"><strong>' +
-    rows[0] +
-    "</strong>" +
-    rows
-      .slice(1)
-      .map(
-        (s, n) =>
-          '<div style="--seq:' +
-          n +
-          '"><span>' +
-          s +
-          '</span><b aria-label="Complete">✓</b></div>',
-      )
-      .join("") +
-    "</div></div>"
-  );
+  return preview(key);
 }
+bindPreviews($("#detail"), zoom);
 function launch(i) {
   if (i === 3) {
     dismissed = false;
@@ -833,8 +788,11 @@ function recipe(i) {
   );
 }
 function detail(html, label) {
-  $("#zoom > div:first-child strong").textContent =
-    label === "Nudge" ? "Nudge · Interactive demo" : label;
+  $("#zoom > div:first-child strong").textContent = projects.some(
+    ([name]) => name === label,
+  )
+    ? label + " · Interactive demo"
+    : label;
   $("#detail").innerHTML = html;
   zoom.showModal();
 }
@@ -1036,7 +994,13 @@ tabs.forEach((b, i) => {
 });
 select(0);
 function state() {
-  pause.textContent = paused ? "Play motion" : "Pause motion";
+  pause.setAttribute("aria-label", paused ? "Play motion" : "Pause motion");
+  pause
+    .querySelector("path")
+    .setAttribute(
+      "d",
+      paused ? "M5 2 18 10 5 18Z" : "M5 3h3.5v14H5zm6.5 0H15v14h-3.5z",
+    );
   wake();
 }
 state();

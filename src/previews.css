@@ -1,0 +1,310 @@
+.demoFrame {
+  width: min(100%, 720px);
+  container-type: inline-size;
+}
+#window .demoFrame {
+  width: 550px;
+  pointer-events: auto;
+  cursor: zoom-in;
+}
+#window .demo button {
+  pointer-events: none;
+}
+.demo {
+  background: #24202cf9;
+  color: #f7f6fa;
+  border: 1px solid #ffffff30;
+  border-radius: 1.6em;
+  box-shadow: 0 10px 24px #0005;
+  overflow: hidden;
+  text-align: center;
+  font: max(13px, 2cqw)/1.35 system-ui;
+  letter-spacing: normal;
+  padding: 2.3em 4em;
+  position: relative;
+  min-height: 31em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+#window .demo {
+  font-size: 11px;
+}
+.demo h2 {
+  font-weight: 550;
+  font-size: 1.85em;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  margin: 0.5em 0;
+}
+.demo h2 span,
+.demo p,
+.welcomeList,
+.resources {
+  color: #c9c4d1;
+}
+.demo p {
+  font: inherit;
+  margin: 0 auto 1.4em;
+  max-width: 32em;
+}
+.demo b {
+  color: white;
+  font-weight: 600;
+}
+.demo button,
+#zoom .demo button {
+  border-radius: 0.65em;
+  background: #087efa;
+  color: white;
+  font-size: 1.05em;
+  font-weight: 600;
+  padding: 0.78em 1.3em;
+  width: 100%;
+}
+#zoom .demo button:hover {
+  filter: brightness(1.15);
+}
+.welcomeLogo {
+  width: 5.9em;
+  border-radius: 22%;
+}
+.demo-hello:not([data-step="0"]) .welcomeLogo {
+  position: absolute;
+  left: 1em;
+  top: 1em;
+  width: 3.3em;
+}
+.welcomeList {
+  text-align: left;
+  width: 100%;
+  margin: 0.25em 0 1.6em;
+}
+.welcomeList > div,
+.installRow,
+.profileRow,
+.demoFoot {
+  display: flex;
+  align-items: center;
+  gap: 1.3em;
+  width: 100%;
+}
+.welcomeList > div {
+  padding: 0.55em 0;
+}
+.welcomeList svg,
+.installRow img {
+  width: 1.9em;
+  flex: none;
+}
+.installRow,
+.profileRow {
+  padding: 1em;
+  border-bottom: 1px solid #ffffff2b;
+  text-align: left;
+}
+.installRow span,
+.profileRow b {
+  margin-left: auto;
+}
+.done,
+.signal + code b,
+.demo-G .demoFoot {
+  color: #60eea4;
+}
+.busy {
+  color: #6ec8ff;
+}
+.resources,
+.pipeline,
+.signal {
+  display: flex;
+  width: 100%;
+  margin: 1.7em 0 2em;
+  gap: 0.8em;
+}
+.resources > div,
+.pipeline > div {
+  flex: 1;
+}
+.resources > div {
+  padding: 1.5em 0.4em;
+  background: #19171c;
+  border-radius: 0.8em;
+}
+.resources img,
+.resources b {
+  display: block;
+  margin: 0 auto 0.6em;
+}
+.resources img {
+  width: 2.4em;
+}
+.demoFoot {
+  justify-content: space-between;
+  margin-top: 1.4em;
+  min-height: 3.2em;
+  text-align: left;
+}
+.demoFoot button,
+#zoom .demoFoot button {
+  width: auto;
+}
+.demo-install {
+  background: radial-gradient(ellipse at top, #494451, #201e26 70%);
+}
+.package {
+  width: 8em;
+}
+.pipeline {
+  gap: 0;
+}
+.pipeline > div {
+  position: relative;
+  color: #aaa6b6;
+}
+.pipeline b {
+  display: grid;
+  place-items: center;
+  border-radius: 100%;
+  width: 2em;
+  height: 2em;
+  margin: 0 auto 0.6em;
+  background: #57525d;
+  font-size: 1.25em;
+}
+.pipeline .lit b {
+  background: #38a177;
+}
+.pipeline .lit {
+  color: white;
+}
+.pipeline > div + div:before {
+  content: "";
+  position: absolute;
+  left: calc(-50% + 1.6em);
+  top: 1.2em;
+  width: calc(100% - 3.2em);
+  height: 2px;
+  background: currentColor;
+}
+.demo-U {
+  background: linear-gradient(#f7f7fb, #e7e8ef);
+  color: #20202b;
+}
+.settingsTitle,
+.shellTitle {
+  font-weight: 600;
+  padding: 0.85em;
+  border-bottom: 1px solid #8884;
+  position: absolute;
+  inset: 0 0 auto;
+  text-align: center;
+}
+.profile {
+  width: 6em;
+  background: linear-gradient(#aaaab3, #747480);
+  border-radius: 24%;
+  margin-top: 2em;
+  box-shadow: 0 0.25em 0.5em #14143830;
+}
+.profile svg {
+  display: block;
+  fill: white;
+}
+.demo-U p {
+  color: #595963;
+}
+.profileRow {
+  background: #fff9;
+  border-radius: 0.7em;
+  margin-bottom: 1.3em;
+}
+.profileRow b {
+  color: #49658f;
+  text-align: right;
+}
+.demo-G,
+.demo-Py {
+  align-items: stretch;
+  text-align: left;
+  background: linear-gradient(145deg, #142b39, #0e151d 65%);
+  padding: 5em 2em 1.6em;
+}
+.demo-Py {
+  background: linear-gradient(145deg, #162238, #171525 70%);
+}
+.shellTitle {
+  background: #ffffff0c;
+}
+.demo code {
+  font:
+    1.17em/1.6 ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.demo code span {
+  color: #a3b6d1;
+}
+.demo-Py code b {
+  color: #58baff;
+}
+.demo-Py em,
+.offline + code b {
+  font-style: normal;
+  color: #ffd476;
+}
+.signal {
+  align-items: center;
+  gap: 0;
+  padding: 0 6%;
+  color: #4de7bb;
+}
+.signal i {
+  width: 2.4em;
+  height: 2.4em;
+  border: 0.55em solid;
+  border-radius: 100%;
+  box-shadow: 0 0 1.6em currentColor;
+}
+.signal span {
+  flex: 1;
+  height: 0.3em;
+  background: linear-gradient(90deg, currentColor, #fff, currentColor);
+  background-size: 200%;
+}
+.signal.offline i:last-child {
+  color: #ffb04a;
+}
+.signal.offline span:last-of-type {
+  background: transparent;
+  border-bottom: 0.26em dashed #938577;
+}
+@container (max-width:500px) {
+  .demo {
+    padding: 2em 1em;
+  }
+  .demo-hello:not([data-step="0"]) .welcomeLogo {
+    position: static;
+  }
+  .demo-G,
+  .demo-Py,
+  .demo-U {
+    padding-top: 4.5em;
+  }
+  .demo code {
+    font-size: 1em;
+  }
+  .resources {
+    flex-direction: column;
+  }
+  .resources > div {
+    padding: 0.7em;
+  }
+  .installRow,
+  .demoFoot {
+    gap: 0.6em;
+    padding: 0.8em 0;
+  }
+}
