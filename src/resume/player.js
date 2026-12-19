@@ -44,7 +44,9 @@ function schedule() {
 function render(now) {
   requested = 0;
   if (film.hidden || document.hidden) return;
-  const delta = last ? Math.min(now - last, 80) : 0;
+  // A slow frame still counts toward the reader’s time on this chapter.
+  // visibilitychange and setPlay reset last so hidden and paused time don't count.
+  const delta = last ? now - last : 0;
   last = now;
   if (playing) {
     elapsed += delta;
@@ -56,6 +58,10 @@ function render(now) {
     }
   }
   art.draw(delta, motion.matches);
+  play.style.setProperty(
+    "--chapter-progress",
+    (elapsed / duration) * 360 + "deg",
+  );
   timeline.style.setProperty(
     "--progress",
     100 *
@@ -73,6 +79,7 @@ function render(now) {
 }
 function setPlay(state) {
   playing = state;
+  play.dataset.playing = String(playing);
   play.setAttribute(
     "aria-label",
     playing

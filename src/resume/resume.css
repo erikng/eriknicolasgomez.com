@@ -230,9 +230,30 @@ h1 {
   gap: 4px;
 }
 .keys #play {
+  position: relative;
+  touch-action: manipulation;
   border-radius: 50%;
   background: var(--text);
   color: var(--paper);
+}
+.keys #play::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(
+    var(--gold) var(--chapter-progress, 0deg),
+    var(--rule) 0
+  );
+  mask: radial-gradient(
+    closest-side,
+    transparent calc(100% - 3px),
+    black calc(100% - 2px)
+  );
+}
+.keys #play[data-playing="true"] {
+  background: var(--gold);
 }
 .keys #play svg {
   fill: currentColor;
